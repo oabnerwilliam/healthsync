@@ -1,5 +1,7 @@
 name: Deploy to Cloudflare Pages
 
+run-name: Deploy - ${{ github.ref_name == 'main' && 'Production' || 'Preview' }}
+
 on:
   workflow_dispatch:
 
@@ -32,8 +34,18 @@ jobs:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
 
       - name: Deploy to Cloudflare Pages
+        id: deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=healthsync --branch=main
+          command: pages deploy dist --project-name=healthsync --branch=${{ github.ref_name }}
+
+      - name: Write preview deployment summary
+        if: github.ref_name != 'main'
+        run: |
+          {
+            echo "### 🔍 Preview Deployment"
+            echo ""
+            echo "✨ Seu preview está pronto: ${{ steps.deploy.outputs.pages-deployment-alias-url }}"
+          } >> "$GITHUB_STEP_SUMMARY"
