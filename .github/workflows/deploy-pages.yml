@@ -34,8 +34,20 @@ jobs:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
 
       - name: Deploy to Cloudflare Pages
+        id: deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=healthsync --branch=${{ github.ref_name }}
+
+      - name: Write deployment summary
+        run: |
+          {
+            echo "### Cloudflare Pages Deployment"
+            echo ""
+            echo "- **Deployment URL:** ${{ steps.deploy.outputs.deployment-url }}"
+            if [ -n "${{ steps.deploy.outputs.pages-deployment-alias-url }}" ]; then
+              echo "- **Alias URL:** ${{ steps.deploy.outputs.pages-deployment-alias-url }}"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
