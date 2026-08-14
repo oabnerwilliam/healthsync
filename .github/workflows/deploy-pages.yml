@@ -41,13 +41,11 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=healthsync --branch=${{ github.ref_name }}
 
-      - name: Write deployment summary
+      - name: Write preview deployment summary
+        if: github.ref_name != 'main'
         run: |
           {
-            echo "### Cloudflare Pages Deployment"
+            echo "### 🔍 Preview Deployment"
             echo ""
-            echo "- **Deployment URL:** ${{ steps.deploy.outputs.deployment-url }}"
-            if [ -n "${{ steps.deploy.outputs.pages-deployment-alias-url }}" ]; then
-              echo "- **Alias URL:** ${{ steps.deploy.outputs.pages-deployment-alias-url }}"
-            fi
+            echo "✨ Seu preview está pronto: ${{ steps.deploy.outputs.pages-deployment-alias-url }}"
           } >> "$GITHUB_STEP_SUMMARY"
