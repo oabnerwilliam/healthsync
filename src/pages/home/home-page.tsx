@@ -7,7 +7,7 @@ export function HomePage() {
     <div className="mx-auto space-y-8">
       <div className="space-y-4">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Healthsync
+          Healthsync (editado para preview)
         </h1>
         <p className="text-lg leading-relaxed text-muted-foreground">
           Uma visão unificada da sua operação em saúde: acompanhe pacientes,
