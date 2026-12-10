@@ -16,7 +16,7 @@ export function RootLayout() {
               <Button variant="ghost" size="sm" asChild>
                 <Link to="/">Início</Link>
               </Button>
-              <Button variant="ghost" size="sm" asChild>
+              <Button variant="ghost" size="lg" asChild>
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
               <Button variant="ghost" size="sm" asChild>
