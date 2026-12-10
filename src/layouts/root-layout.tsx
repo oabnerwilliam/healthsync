@@ -20,7 +20,7 @@ export function RootLayout() {
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
               <Button variant="ghost" size="sm" asChild>
-                <Link to="/about">Sobre</Link>
+                <Link to="/about">Sobre Teste</Link>
               </Button>
             </nav>
           </div>
