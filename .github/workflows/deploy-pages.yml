@@ -1,15 +1,22 @@
 name: Deploy to Cloudflare Pages
 
-run-name: Deploy - ${{ github.ref_name == 'main' && 'Production' || 'Preview' }}
+run-name: Deploy - ${{ inputs.ambiente }}
 
 on:
   workflow_dispatch:
+    inputs:
+      ambiente:
+        description: Ambiente de destino
+        type: choice
+        options: [prod, red, green, blue]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      deployments: write
+    environment: ${{ inputs.ambiente }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,7 +46,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=healthsync --branch=${{ github.ref_name }}
+          command: pages deploy dist --project-name=healthsync --branch=${{ inputs.ambiente == 'prod' && 'main' || inputs.ambiente  }}
 
       - name: Write preview deployment summary
         if: github.ref_name != 'main'
@@ -49,3 +56,11 @@ jobs:
             echo ""
             echo "✨ Seu preview está pronto: ${{ steps.deploy.outputs.pages-deployment-alias-url }}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avisar o .env
+        uses: oabnerwilliam/dotenv-actions/notify-deploy@v2
+        with:
+          url: https://barrette-sitting-candle.ngrok-free.dev
+          token: ${{ secrets.ENV_INGEST_TOKEN }}
+          environment: ${{inputs.ambiente}}
+          service: ui
