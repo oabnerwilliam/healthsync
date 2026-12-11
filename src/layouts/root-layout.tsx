@@ -9,7 +9,7 @@ export function RootLayout() {
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-4">
-            <Link to="/" className="font-semibold text-foreground">
+            <Link to="/" className="font-semibold text-red-500">
               Healthsync
             </Link>
             <nav className="flex gap-2 text-sm">
