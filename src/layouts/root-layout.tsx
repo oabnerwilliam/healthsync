@@ -14,7 +14,7 @@ export function RootLayout() {
             </Link>
             <nav className="flex gap-2 text-sm">
               <Button variant="ghost" size="sm" asChild>
-                <Link to="/">Início</Link>
+                <Link to="/">Início Teste</Link>
               </Button>
               <Button variant="ghost" size="lg" asChild>
                 <Link to="/dashboard">Dashboard</Link>
